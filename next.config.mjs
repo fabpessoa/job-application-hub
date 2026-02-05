@@ -6,8 +6,8 @@ const nextConfig = {
     unoptimized: true,
   },
   // For GitHub Pages deployment
-  basePath: process.env.NODE_ENV === 'production' ? '/cv-maker' : '',
-  assetPrefix: process.env.NODE_ENV === 'production' ? '/cv-maker/' : '',
+  basePath: process.env.NODE_ENV === 'production' ? '/job-application-hub' : '',
+  assetPrefix: process.env.NODE_ENV === 'production' ? '/job-application-hub/' : '',
 };
 
 export default nextConfig;

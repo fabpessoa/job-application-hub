@@ -8,10 +8,10 @@ import ArtifactGenerator from './components/ArtifactGenerator';
 import ApplicationTracker from './components/ApplicationTracker';
 import ReviewSession from './components/ReviewSession';
 import Auth from './components/Auth';
+import { analyzeJobReal } from './lib/analysis_engine';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('analyze');
-  // ... rest of state
   const [jobData, setJobData] = useState(null);
   const [analysisResult, setAnalysisResult] = useState(null);
   const [generatedArtifacts, setGeneratedArtifacts] = useState([]);
@@ -28,51 +28,17 @@ export default function Home() {
     setJobData(data);
     setIsAnalyzing(true);
 
-    // Simulate API call for analysis
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    // Realistic delay for perceived intelligence
+    await new Promise(resolve => setTimeout(resolve, 1500));
 
-    // Mock analysis result - in production this would call your API
-    const mockAnalysis = {
-      compatibility: 85,
-      company: data.company || 'Company Name',
-      role: data.title || 'UX Designer Role',
-      location: data.location || 'Remote',
-      keyRequirements: [
-        { requirement: '7+ years UX experience', match: true, score: 100, note: '26 years of experience' },
-        { requirement: 'eCommerce expertise', match: true, score: 95, note: 'LVMH Clos19 eCommerce' },
-        { requirement: 'Design System leadership', match: true, score: 90, note: 'Built DS at LVMH' },
-        { requirement: 'User Research', match: true, score: 90, note: 'Extensive qualitative/quantitative' },
-        { requirement: 'Figma proficiency', match: true, score: 100, note: 'Daily tool usage' },
-      ],
-      stakeholderNeeds: {
-        recruiter: [
-          'Clear career progression',
-          'Relevant industry experience',
-          'Communication skills evidence',
-          'Cultural fit indicators',
-        ],
-        hiringManager: [
-          'Technical depth & breadth',
-          'Leadership examples',
-          'Problem-solving approach',
-          'Measurable impact',
-        ],
-        team: [
-          'Collaboration style',
-          'Mentorship capability',
-          'Complementary skills',
-        ]
-      },
-      recommendations: [
-        'Emphasize LVMH luxury/eCommerce experience',
-        'Highlight Design System creation',
-        'Include quantifiable metrics (200+ improvements)',
-        'Mention cross-functional collaboration',
-      ],
-      suggestedArtifacts: ['cv', 'coverLetter', 'portfolio'],
-    };
+    // REAL Analysis based on pasted description or title/company
+    const result = analyzeJobReal(data.description || "", {
+      title: data.title,
+      company: data.company,
+      location: data.location
+    });
 
-    setAnalysisResult(mockAnalysis);
+    setAnalysisResult(result);
     setIsAnalyzing(false);
     setActiveTab('generate');
   };

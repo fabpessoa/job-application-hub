@@ -7,9 +7,11 @@ import CompatibilityAnalysis from './components/CompatibilityAnalysis';
 import ArtifactGenerator from './components/ArtifactGenerator';
 import ApplicationTracker from './components/ApplicationTracker';
 import ReviewSession from './components/ReviewSession';
+import Auth from './components/Auth';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('analyze');
+  // ... rest of state
   const [jobData, setJobData] = useState(null);
   const [analysisResult, setAnalysisResult] = useState(null);
   const [generatedArtifacts, setGeneratedArtifacts] = useState([]);
@@ -80,61 +82,63 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen pb-20">
-      <Header />
+    <Auth>
+      <main className="min-h-screen pb-20">
+        <Header />
 
-      <div className="container" style={{ marginTop: '32px' }}>
-        {/* Tab Navigation */}
-        <nav className="tabs" style={{ marginBottom: '32px' }}>
-          {tabs.map(tab => (
-            <button
-              key={tab.id}
-              className={`tab ${activeTab === tab.id ? 'active' : ''}`}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              <span style={{ marginRight: '8px' }}>{tab.icon}</span>
-              {tab.label}
-            </button>
-          ))}
-        </nav>
+        <div className="container" style={{ marginTop: '32px' }}>
+          {/* Tab Navigation */}
+          <nav className="tabs" style={{ marginBottom: '32px' }}>
+            {tabs.map(tab => (
+              <button
+                key={tab.id}
+                className={`tab ${activeTab === tab.id ? 'active' : ''}`}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                <span style={{ marginRight: '8px' }}>{tab.icon}</span>
+                {tab.label}
+              </button>
+            ))}
+          </nav>
 
-        {/* Tab Content */}
-        <div className="animate-fade-in" key={activeTab}>
-          {activeTab === 'analyze' && (
-            <div>
-              <JobInput onSubmit={handleJobSubmit} isLoading={isAnalyzing} />
-              {analysisResult && (
-                <CompatibilityAnalysis
-                  analysis={analysisResult}
-                  onProceed={() => setActiveTab('generate')}
-                />
-              )}
-            </div>
-          )}
+          {/* Tab Content */}
+          <div className="animate-fade-in" key={activeTab}>
+            {activeTab === 'analyze' && (
+              <div>
+                <JobInput onSubmit={handleJobSubmit} isLoading={isAnalyzing} />
+                {analysisResult && (
+                  <CompatibilityAnalysis
+                    analysis={analysisResult}
+                    onProceed={() => setActiveTab('generate')}
+                  />
+                )}
+              </div>
+            )}
 
-          {activeTab === 'generate' && (
-            <ArtifactGenerator
-              jobData={jobData}
-              analysis={analysisResult}
-              onGenerated={handleArtifactGenerated}
-              generatedArtifacts={generatedArtifacts}
-            />
-          )}
+            {activeTab === 'generate' && (
+              <ArtifactGenerator
+                jobData={jobData}
+                analysis={analysisResult}
+                onGenerated={handleArtifactGenerated}
+                generatedArtifacts={generatedArtifacts}
+              />
+            )}
 
-          {activeTab === 'tracker' && (
-            <ApplicationTracker
-              generatedArtifacts={generatedArtifacts}
-            />
-          )}
+            {activeTab === 'tracker' && (
+              <ApplicationTracker
+                generatedArtifacts={generatedArtifacts}
+              />
+            )}
 
-          {activeTab === 'review' && (
-            <ReviewSession
-              artifacts={generatedArtifacts}
-              analysis={analysisResult}
-            />
-          )}
+            {activeTab === 'review' && (
+              <ReviewSession
+                artifacts={generatedArtifacts}
+                analysis={analysisResult}
+              />
+            )}
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </Auth>
   );
 }
